@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
+  <POU Name="PROG" Id="{df900822-7d07-4de4-8a22-1e20823babd9}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PROG
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//Get task index for Axes parameters initialization.
+GVL.fbGetCurTaskIndex();		//Leave this
+
+
+(*
+List axis prog calls and application prog calls here
+*)
+
+Axis1();
+]]></ST>
+    </Implementation>
+    <LineIds Name="PROG">
+      <LineId Id="1" Count="9" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
   <GVL Name="GVL" Id="{913e21aa-a47e-444c-bfce-679b16c0434b}">
     <Declaration><![CDATA[VAR_GLOBAL
     // Semantic version in machine-readable format.
@@ -7,18 +7,27 @@
     nVersionMajor: UINT := 2; // Major Version
     nVersionMinor: UINT := 2; // Minor Version
     nVersionPatch: UINT := 0; // Patch level
-    astAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF ST_AxisStruct; //Array of ST_AxisStruct for holding axis parameters and controls
-    astPneumaticAxes: ARRAY [1..GVL_APP.nPNEUMATIC_AXIS_NUM] OF ST_PneumaticAxisStruct; //Array of ST_PneumaticAxisStruct for holding pneumatic axis parameters and controls
-    iAxis: UINT; //Index for for loops while going through axes
-	iSafety: UINT; //Index for loops while going through safety devices
-    iGroup: INT;
-	iPneumaticAxis: UINT := 1; //Index for for loops while going through pneumatic axes
-    fbGetCurTaskIndex: GETCURTASKINDEX;
-    bLocalMode: BOOL;
-	astAxesPersistent: ARRAY [1..GVL_APP.nAXIS_NUM] OF ST_AxisPersistent;
+    	
+	
+	fbGetCurTaskIndex: GETCURTASKINDEX;
+	fbEventLogger : FB_CustomEventLogger;
+	
+	//Array declarations and indexes
+	astAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF ST_AxisStruct; //Array of ST_AxisStruct for holding axis parameters and controls
+    astAxesPersistent: ARRAY [1..GVL_APP.nAXIS_NUM] OF ST_AxisPersistent;
+	
+	astPneumaticAxes: ARRAY [1..GVL_APP.nPNEUMATIC_AXIS_NUM] OF ST_PneumaticAxisStruct; //Array of ST_PneumaticAxisStruct for holding pneumatic axis parameters and controls
+	
 	astAxesGroup: ARRAY [1..GVL_APP.nAXIS_GROUPS_NUM] OF ST_AxisGroupStruct;
 	iAxesGroupIndex : INT;
-	fbEventLogger : FB_CustomEventLogger;
+	iGroup: INT;
+	
+	aIAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF I_Axis;
+    afbAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF FB_Axis;
+	iAxis: UINT; //Index for for loops while going through axes
+	
+    afbPneumaticAxes: ARRAY [1..GVL_APP.nPNEUMATIC_AXIS_NUM] OF FB_PneumaticAxis;
+	iPneumaticAxis: UINT := 1; //Index for for loops while going through pneumatic axes
 END_VAR
 
 VAR_GLOBAL CONSTANT

@@ -8,7 +8,7 @@ VAR
 	
 	SafetyTargets : ARRAY [1..7] OF ST_SafetyTargetDevice:=
 	[
-	//(ProjectName:='MAIN', Device:='EL6910',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)]),
+	(ProjectName:='MAIN', Device:='EL6910',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)]),
 	(ProjectName:='SampleStackZ', Device:='AX891x',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)]),
 	(ProjectName:='SampleStackRotation', Device:='AX891x',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)]),
 	(ProjectName:='CollimationNorthX', Device:='AMI891x',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)]),
@@ -17,53 +17,44 @@ VAR
 	(ProjectName:='CollimationSouthY', Device:='AMI891x',aSafetyGroups:=[(Connected:=TRUE),(Connected:=TRUE),(Connected:=TRUE)])
 	]
 	;
-	i : INT;
-	j : INT;
+	safetyIndexLoop_i : INT;
+	safetyIndexLoop_j : INT;
 	iGroup : INT;
 	
 	RUN AT %Q* : BOOL := TRUE;
 	ERRACK AT %Q* : BOOL;
 	
 	BannerMessage : STRING;
+
 	
+{region "Dual channel devices"}
 	//ESTOP Devices
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	MS1 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	MS2 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	MS3 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	MS4 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	MS5 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	MS6 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	MS7 : ST_DeviceDualChannelInput;
-	
-	
+		
 	//ACCESS POINT Devices
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	LC1 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	LC2 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	LC3 : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	GS1 : ST_DeviceDualChannelInput;
 	
 	//Misc devices
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	PendantEnable : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
 	SearchAndLock : ST_DeviceDualChannelInput;
-	{ attribute 'TcHmiSymbol.AddSymbol' }
-	Hmi_Maintenance  : ST_DeviceDualChannelInput;
-	
-	//Dual Channel error logging example
+	Hmi_Maintenance  : ST_DeviceDualChannelInput;	
+{endregion}
+
+{region "Dual channel error monitoring"}
 	fbMS1ErrorMonitoring : FB_DeviceErrorMonitoring;
+{endregion}
 	
+	
+{region "Operating Modes"}
+	inMode_Maintenance AT %I* : BOOL;
+	inMode_Local AT %I* : BOOL;
+	inMode_Normal AT %I* : BOOL;
+	inMode_SearchedAndLocked AT %I* : BOOL;
+{endregion}
+	
+{region "Safety hardware HMI links"}
 	Q1Q2 AT %I* : BOOL;
 	Q3Q4 AT %I* : BOOL;
 	SPB1 AT %I* : BOOL;
@@ -73,51 +64,13 @@ VAR
 	HmiNormal AT %I* : BOOL;
 	
 	//Status Signals
-	EstopsHealthy AT %I* : BOOL;
-	inMode_Maintenance AT %I* : BOOL;
-	inMode_Local AT %I* : BOOL;
-	inMode_Normal AT %I* : BOOL;
-	inMode_SearchedAndLocked AT %I* : BOOL;
-	
-	IncidentSlitsSwitch AT %I* : BOOL;
-	
-	
+	EstopsHealthy AT %I* : BOOL;	
 	SampleAreaSearched_Downstream AT %I* : BOOL;
-	SampleAreaSearched_Upstream AT %I* : BOOL;
-	
+	SampleAreaSearched_Upstream AT %I* : BOOL;	
 	SampleStackZRotationSLSHealthy AT %I* : BOOL;
 	
 	EDMErr_NonSampleArea AT %I* : BOOL;
 	EDMErr_SampleArea AT %I* : BOOL;
-	
-	upstreamSearchReq : BOOL;
-	downstreamSearchReq : BOOL;
-	
-	//Pendant statuses
-	AccessPointCrossed AT %I* : BOOL;
-	AccessPointsMuted AT %I* : BOOL;
-	PendantMuted AT %I* : BOOL;
-	SLS_Muted AT %I* : BOOL;
-	
-	//Maintenance muting
-	Mute_AccessPoints AT %Q* : BOOL;
-	Mute_PendantEnable AT %Q* : BOOL;
-	Mute_SLS AT %Q* : BOOL;
-	
-	
-	
-	
-	
-	SAMPLE_MOTION_PERMIT AT %I* : BOOL; //signal from the sto control to send a stop command
-	MOTION_PERMIT AT %I* : BOOL;	//Not in use?
-	NON_SAMPLE_MOTION_PERMIT  AT %I* : BOOL;
-	
-	MotionIsolator AT %I* : BOOL; //Physical isolator on side of panel
-	
-	
-	
-	
-	
 	
 	//Output Devices
 	Q1 AT %I* : BOOL;
@@ -136,26 +89,50 @@ VAR
 	HmiRbLight AT %I* : BOOL;
 	HmiTripped AT %I* : BOOL;
 	HmiMaintenance AT %I* : BOOL;
-	
-	//Physical input device
 	HMI_ErrorAckButton AT %I* : BOOL;
 	ErrorAckLightState : BOOL;
 	HMI_ErrorAckLight AT %Q* : BOOL;
 	HMI_SafetyRunLight AT %Q* : BOOL;
+{endregion}
+
+{region "Muting and pendant statuses"}
+
+	AccessPointCrossed AT %I* : BOOL;
+	AccessPointsMuted AT %I* : BOOL;
+	PendantMuted AT %I* : BOOL;
+	SLS_Muted AT %I* : BOOL;
 	
-	lostSamplePermit : F_TRIG;
-	lostNonSamplePermit : F_TRIG;
-	gotSamplePermit : R_TRIG;
-	gotNonSamplePermit : R_TRIG;
-	//screen blackout
+
+	Mute_AccessPoints AT %Q* : BOOL;
+	Mute_PendantEnable AT %Q* : BOOL;
+	Mute_SLS AT %Q* : BOOL;
+	maintenanceAllowRemote : BOOL:= FALSE;
+{endregion}
+	
+	upstreamSearchReq : BOOL;
+	downstreamSearchReq : BOOL;
+	
+	IncidentSlitsSwitch AT %I* : BOOL;
+			
+	SAMPLE_MOTION_PERMIT AT %I* : BOOL; //signal from the sto control to send a stop command
+	MOTION_PERMIT AT %I* : BOOL;	//Not in use?
+	NON_SAMPLE_MOTION_PERMIT  AT %I* : BOOL;
+	
+	MotionIsolator AT %I* : BOOL; //Physical isolator on side of panel
+	
+{region "Blackout screen"}
 	fbStartWindowsCommand : NT_StartProcess; // Start Windows Command
 	sPath : T_MaxString := 'C:\Windows\System32\cmd.exe' ;
 	sDirName : T_MaxString := 'C:\Windows\System32' ;
 	sCommandLine : T_MaxString := 'cmd /c scrnsave.scr /s'; 
 	bStartWindowsCommand : BOOL;
 	searchRTrig : R_TRIG;
-	collisionDetectedRTrig : R_Trig;
-	maintenanceAllowRemote : BOOL:= FALSE;
+{endregion}
+
+
+	//SLS Testing example
+	bTestSLS : BOOL; //Command bool to override SS Zrotation temporarily to test SLS SF
+	fbTestSLS : FB_TestSLS;
 	
 END_VAR
 VAR_OUTPUT
@@ -163,129 +140,54 @@ VAR_OUTPUT
 	NON_SAMPLE_PERMIT : BOOL;
 	SAMPLE_PERMIT : BOOL;
 	STOP_NON_SAMPLE_MOTION : BOOL;
-	SAMPLE_PERMIT_R_EDGE : BOOL;
-	NON_SAMPLE_PERMIT_R_EDGE : BOOL;
-	inLocalMode : BOOL;
-	CollisionDetected : BOOL;
-	collisionDetected_R_Edge : BOOL;
 	
-	bTestSLS : BOOL; //Command bool to override SS Zrotation temporarily to test SLS SF
-	iSlsTestState: INT :=0;
-	fSlsLatchVelo : LREAL;
-	fSlsLatchMaxVelo : LREAL;
-	tonSlsDelay : TON;
-	tonSlsTest : TON;
-	retryCounter : INT;
-	bErrorRestoreVelo: BOOL;
+	CollisionDetected : BOOL;
+	
+	bValidPendantMode : BOOL;			//Valid operating mode output for PENDANT prog
+	//To delete
+	collisionDetected_R_Edge : BOOL;	//RTRIGs no longer needed
+
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[inLocalMode := inMode_Local OR inMode_Maintenance;
+      <ST><![CDATA[//Mode permit output to pendant prog if in us
+bValidPendantMode := inMode_Local OR inMode_Maintenance;
+
+//Error acknowledge link
 ERRACK := HMI_ErrorAckButton;
 
-lostSamplePermit(CLK:= SAMPLE_MOTION_PERMIT);
-STOP_MOTION:= lostSamplePermit.Q;
-lostNonSamplePermit(CLK:= NON_SAMPLE_MOTION_PERMIT);
-STOP_NON_SAMPLE_MOTION:= lostNonSamplePermit.Q;
-NON_SAMPLE_PERMIT := NON_SAMPLE_MOTION_PERMIT;
-SAMPLE_PERMIT := SAMPLE_MOTION_PERMIT;
-
-gotSamplePermit(CLK:= SAMPLE_MOTION_PERMIT);
-gotNonSamplePermit(CLK:=NON_SAMPLE_MOTION_PERMIT);
-SAMPLE_PERMIT_R_EDGE:= gotSamplePermit.Q;
-NON_SAMPLE_PERMIT_R_EDGE:= gotNonSamplePermit.Q;
-
+//Collision detection logic if in use - can then be linked to individual axes in their own progs
 CollisionDetected := NOT IncidentSlitsSwitch;
-collisionDetectedRTrig(Clk:=CollisionDetected);
-collisionDetected_R_Edge:= collisionDetectedRTrig.Q;
 
+//Prevent safety function muting if not in maintenace mode
 IF NOT inMode_Maintenance THEN
 	Mute_AccessPoints := FALSE;
-	Mute_PendantEnable := FALSE;
+	Mute_PendantEnable := FALSE;	
+	Mute_SLS := FALSE;
+	maintenanceAllowRemote:= FALSE;
 END_IF
-FOR i:=1 TO 7 DO
-	SafetyTargets[i].Diag:=0;
-	SafetyTargets[i].State:=1;
-	FOR j:=1 TO 10 DO
-		IF SafetyTargets[i].aSafetyGroups[j].Connected THEN
-			IF SafetyTargets[i].aSafetyGroups[j].STATE <> 1 THEN
-				SafetyTargets[i].State:=SafetyTargets[i].aSafetyGroups[j].STATE;
-				SafetyTargets[i].Diag:=SafetyTargets[i].aSafetyGroups[j].DIAG;
-				EXIT;
-			END_IF
-		END_IF			
-	END_FOR
-	
-	CASE SafetyTargets[i].Diag OF
-		0:	SafetyTargets[i].Diag_String:= 'No Error';
-		1:	SafetyTargets[i].Diag_String:= 'FB Error';
-		2:	SafetyTargets[i].Diag_String:= 'Comm Error';
-		3:	SafetyTargets[i].Diag_String:= 'Module Error';
-		4:	SafetyTargets[i].Diag_String:= 'CMP Error';
-		5:	SafetyTargets[i].Diag_String:= 'Deactive';
-		6:	SafetyTargets[i].Diag_String:= 'Restart Error';
-	ELSE
-    	SafetyTargets[i].Diag_String := 'Unknown Error';
-	END_CASE
-	CASE SafetyTargets[i].State OF
-		1: SafetyTargets[i].State_String:= 'Run';
-		2: SafetyTargets[i].State_String:= 'Stop';
-		4: SafetyTargets[i].State_String:= 'Error';
-		5: SafetyTargets[i].State_String:= 'Reset';
-		6: SafetyTargets[i].State_String:= 'Start';
-		7: SafetyTargets[i].State_String:= 'Stop Err';
-		16: SafetyTargets[i].State_String:= 'Deactive';
-		17: SafetyTargets[i].State_String:= 'Wait Comm Err';
-	ELSE
-		SafetyTargets[i].State_String := 'Unknown State';
-	END_CASE
-	
-	
-	IF SafetyTargets[i].State <> aPreviousState[i] THEN
-		IF SafetyTargets[i].State <> 1 THEN
-			fbEventLogger.LogError(CONCAT(SafetyTargets[i].ProjectName,
-				CONCAT(' is in state:  ', SafetyTargets[i].State_String))
-			);
-		END_IF
-		aPreviousState[i] := SafetyTargets[i].State;
-	END_IF
-	
-	IF SafetyTargets[i].Diag <> aPreviousDiag[i] THEN
-		IF SafetyTargets[i].Diag <> 0 THEN
-			fbEventLogger.LogError(CONCAT(SafetyTargets[i].ProjectName,
-				CONCAT(' is in error with error: ', SafetyTargets[i].Diag_String))
-			);
-		END_IF
-		aPreviousDiag[i] := SafetyTargets[i].Diag;
-	END_IF
-END_FOR
 
-//Error ack light
+//Sets a top level status and diag for each safety target 
+TargetStates();
+
+//Turn on the error acknowledge button light if a target is not in run
 ErrorAckLightState:= FALSE;
 IF NOT inMode_SearchedAndLocked THEN	//We don't turn on light in S&L
-	FOR i:=1 TO 7 DO
-		IF SafetyTargets[i].State <> 1 THEN
+	FOR safetyIndexLoop_i:=1 TO 7 DO
+		IF SafetyTargets[safetyIndexLoop_i].State <> 1 THEN
 			ErrorAckLightState:= TRUE;
 		END_IF
 	END_FOR
 END_IF
-
 HMI_ErrorAckLight := ErrorAckLightState;
+
+//Turn off the Safety run light if in search and locked mode
 HMI_SafetyRunLight := RUN AND NOT inMode_SearchedAndLocked;
 
 //Blackout screen
-searchRTrig(CLK:= inMode_SearchedAndLocked);
-bStartWindowsCommand:= searchRTrig.Q;
-fbStartWindowsCommand(
-        NETID:= '', 
-        PATHSTR:= sPath, 
-        DIRNAME:= sDirName, 
-        COMNDLINE:= sCommandLine, 
-        START:= bStartWindowsCommand, 
-        TMOUT:= T#5S, 
-        BUSY=> , 
-        ERR=> , 
-        ERRID=> );
+ScreenBlackout();
 
+//Instrument specific motion logic left as an example
+(*
 IF inMode_Normal THEN
 	IF NOT SampleAreaSearched_Downstream THEN
 		downstreamSearchReq := TRUE;
@@ -301,8 +203,13 @@ ELSE
 	upstreamSearchReq := FALSE;
 	downstreamSearchReq := FALSE;
 END_IF
+*)
 
-//Banner message logic
+(*
+Banner message
+Logic to determine on screen/IBEX message, should be done in priority order of descending priority
+IMAT shown here for example
+*)
 IF SafetyTargets[1].State = 4 THEN
 	BannerMessage:= 'Safety in error';
 ELSIF SafetyTargets[1].State <> 1 THEN
@@ -313,10 +220,10 @@ ELSIF NOT EstopsHealthy  THEN
 	BannerMessage:= 'Estop pressed';
 ELSIF NOT LC1.Output THEN
 	BannerMessage:= 'LC1 access point not healthy';
-ELSIF NOT LC2.Output THEN
-	BannerMessage:= 'LC2 access point not healthy';
-ELSIF NOT LC3.Output THEN
-	BannerMessage:= 'LC3 access point not healthy';
+//ELSIF NOT LC2.Output THEN
+//	BannerMessage:= 'LC2 access point not healthy';
+//ELSIF NOT LC3.Output THEN
+//	BannerMessage:= 'LC3 access point not healthy';
 ELSIF NOT GS1.Output THEN
 	BannerMessage:= 'GS1 access point not healthy';	
 ELSIF NOT SampleStackZRotationSLSHealthy THEN
@@ -337,107 +244,145 @@ ELSE
 	BannerMessage:= '';
 END_IF
 
-//Dual Channel error logging
+(*
+Dual Channel error logging
+Call and link all duyal
+*)
 fbMS1ErrorMonitoring.CheckError(MS1.inError, 'MS1');
 
-//Action to enable testing of SLS safety function
-TestSLS();]]></ST>
+(*SLS test code example
+	bTestSLS -		set by HMI/Pendant or code
+	bModePermit -	limits operation based on current mode, requires =TRUE to function
+	iAxisNumber	-	Axis to test
+	fTestVelocity - Velocity to use to test	
+*)
+fbTestSLS(bRunTest:= ADR(bTestSLS), bModePermit:= inMode_Maintenance, iAxisNumber:= 1, fTestVelocity:= 3.4);]]></ST>
     </Implementation>
-    <Action Name="TestSLS" Id="{0036eb02-c2c2-49d6-9262-59fff856a52c}">
+    <Action Name="ScreenBlackout" Id="{54ca0e11-b313-46e6-87d6-93d1a2a2ed7d}">
       <Implementation>
-        <ST><![CDATA[(*IF bTestSLS AND NOT inMode_Maintenance THEN
-	bTestSLS:= FALSE;	//don't allow this command to run if not in maintenance mode
-END_IF
-tonSlsDelay(PT:=T#200MS);
-tonSlsTest(PT:=T#1S);
-CASE iSlsTestState OF
-	0:	//Check for bTestSLS
-		IF bTestSLS THEN
-			iSlsTestState := 1;
-			fSlsLatchVelo := astAxes[17].stControl.fVelocity;
-			fSlsLatchMaxVelo := astAxes[17].stConfig.fVeloMax;
-			retryCounter:= 0;
-			bErrorRestoreVelo:= FALSE;
-		END_IF
-		
-		
-	1: //Override max velo
-		GVL.astAxes[17].stControl.eCommand:= E_MotionFunctions.eWriteParameter;
-		GVL.astAxes[17].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;
-		GVL.astAxes[17].stConfig.fWriteAxisParameter := 3.5;
-		GVL.astAxes[17].stControl.bExecute:= TRUE;
-		tonSlsDelay.IN:= TRUE;
-		iSlsTestState:= 2;
-		
-		
-	2: //Wait for max velo override
-		IF tonSlsDelay.Q THEN
-			tonSlsDelay.IN:= FALSE;
-			GVL.astAxes[17].stControl.bReinitialiseNcParameters:= TRUE;
-			iSlsTestState:= 3;					
-		END_IF
-		
-	3:	//Send move command
-		GVL.astAxes[17].stControl.fVelocity:= 3.4;
-		GVL.astAxes[17].stControl.eCommand:= E_MotionFunctions.eLocalMoveVelocity;
-		GVL.astAxes[17].stControl.bExecute:= TRUE;
-		tonSlsTest.IN:= TRUE;
-		iSlsTestState:= 4;
-
-	4:
-		IF tonSlsTest.Q THEN
-			tonSlsTest.IN:= FALSE;
-			GVL.astAxes[17].stControl.bHalt:= TRUE;	//Stop the move (if it didn't trip SLS
-			iSlsTestState:= 5;					
-		END_IF
-		
-	5: //Set MAX velo back
-		GVL.astAxes[17].stControl.eCommand:= E_MotionFunctions.eWriteParameter;
-		GVL.astAxes[17].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;
-		GVL.astAxes[17].stConfig.fWriteAxisParameter := fSlsLatchMaxVelo;
-		GVL.astAxes[17].stControl.fVelocity:= fSlsLatchVelo;
-		GVL.astAxes[17].stControl.bExecute:= TRUE;
-		tonSlsDelay.IN:= TRUE;
-		iSlsTestState:= 6;
+        <ST><![CDATA[searchRTrig(CLK:= inMode_SearchedAndLocked);
+bStartWindowsCommand:= searchRTrig.Q;
+fbStartWindowsCommand(
+        NETID:= '', 
+        PATHSTR:= sPath, 
+        DIRNAME:= sDirName, 
+        COMNDLINE:= sCommandLine, 
+        START:= bStartWindowsCommand, 
+        TMOUT:= T#5S, 
+        BUSY=> , 
+        ERR=> , 
+        ERRID=> );]]></ST>
+      </Implementation>
+    </Action>
+    <Action Name="TargetStates" Id="{4463744e-03e1-4cae-9fb5-344ac00c9e59}">
+      <Implementation>
+        <ST><![CDATA[FOR safetyIndexLoop_i:=1 TO 7 DO
+	SafetyTargets[safetyIndexLoop_i].Diag:=0;
+	SafetyTargets[safetyIndexLoop_i].State:=1;
+	FOR safetyIndexLoop_j:=1 TO 10 DO
+		IF SafetyTargets[safetyIndexLoop_i].aSafetyGroups[safetyIndexLoop_j].Connected THEN
+			IF SafetyTargets[safetyIndexLoop_i].aSafetyGroups[safetyIndexLoop_j].STATE <> 1 THEN
+				SafetyTargets[safetyIndexLoop_i].State:=SafetyTargets[safetyIndexLoop_i].aSafetyGroups[safetyIndexLoop_j].STATE;
+				SafetyTargets[safetyIndexLoop_i].Diag:=SafetyTargets[safetyIndexLoop_i].aSafetyGroups[safetyIndexLoop_j].DIAG;
+				EXIT;
+			END_IF
+		END_IF			
+	END_FOR
 	
-	6:
-		IF tonSlsDelay.Q THEN
-			tonSlsDelay.IN:= FALSE;
-			iSlsTestState:= 7;					
+	//Convert diag to string
+	CASE SafetyTargets[safetyIndexLoop_i].Diag OF
+		0:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'No Error';
+		1:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'FB Error';
+		2:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'Comm Error';
+		3:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'Module Error';
+		4:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'CMP Error';
+		5:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'Deactive';
+		6:	SafetyTargets[safetyIndexLoop_i].Diag_String:= 'Restart Error';
+	ELSE
+    	SafetyTargets[safetyIndexLoop_i].Diag_String := 'Unknown Error';
+	END_CASE
+	
+	//Convert state to string
+	CASE SafetyTargets[safetyIndexLoop_i].State OF
+		1: SafetyTargets[safetyIndexLoop_i].State_String:= 'Run';
+		2: SafetyTargets[safetyIndexLoop_i].State_String:= 'Stop';
+		4: SafetyTargets[safetyIndexLoop_i].State_String:= 'Error';
+		5: SafetyTargets[safetyIndexLoop_i].State_String:= 'Reset';
+		6: SafetyTargets[safetyIndexLoop_i].State_String:= 'Start';
+		7: SafetyTargets[safetyIndexLoop_i].State_String:= 'Stop Err';
+		16: SafetyTargets[safetyIndexLoop_i].State_String:= 'Deactive';
+		17: SafetyTargets[safetyIndexLoop_i].State_String:= 'Wait Comm Err';
+	ELSE
+		SafetyTargets[safetyIndexLoop_i].State_String := 'Unknown State';
+	END_CASE
+	
+	
+	//Event message generation
+	IF SafetyTargets[safetyIndexLoop_i].State <> aPreviousState[safetyIndexLoop_i] THEN
+		IF SafetyTargets[safetyIndexLoop_i].State <> 1 THEN
+			fbEventLogger.LogError(CONCAT(SafetyTargets[safetyIndexLoop_i].ProjectName,
+				CONCAT(' is in state:  ', SafetyTargets[safetyIndexLoop_i].State_String))
+			);
 		END_IF
-		
-	7:
-		GVL.astAxes[17].stControl.eCommand:= E_MotionFunctions.eReadParameter;
-		GVL.astAxes[17].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;		
-		GVL.astAxes[17].stControl.bExecute:= TRUE;
-		tonSlsDelay.IN:= TRUE;
-		iSlsTestState:= 8;
-		
-	8:		
-		IF tonSlsDelay.Q THEN
-			tonSlsDelay.IN:= FALSE;
-			iSlsTestState:= 9;					
+		aPreviousState[safetyIndexLoop_i] := SafetyTargets[safetyIndexLoop_i].State;
+	END_IF
+	
+	IF SafetyTargets[safetyIndexLoop_i].Diag <> aPreviousDiag[safetyIndexLoop_i] THEN
+		IF SafetyTargets[safetyIndexLoop_i].Diag <> 0 THEN
+			fbEventLogger.LogError(CONCAT(SafetyTargets[safetyIndexLoop_i].ProjectName,
+				CONCAT(' is in error with error: ', SafetyTargets[safetyIndexLoop_i].Diag_String))
+			);
 		END_IF
-		
-	9: 
-		bTestSLS:= FALSE;
-		GVL.astAxes[17].stControl.bReinitialiseNcParameters:= TRUE;
-		iSlsTestState:= 0;
-		IF NOT (GVL.astAxes[17].stConfig.fReadAxisParameter = fSlsLatchMaxVelo) THEN
-			bErrorRestoreVelo:= TRUE;
-		END_IF
-END_CASE
-*)]]></ST>
+		aPreviousDiag[safetyIndexLoop_i] := SafetyTargets[safetyIndexLoop_i].Diag;
+	END_IF
+	
+END_FOR]]></ST>
       </Implementation>
     </Action>
     <LineIds Name="SAFETY">
-      <LineId Id="3" Count="158" />
-      <LineId Id="2" Count="0" />
-      <LineId Id="163" Count="1" />
+      <LineId Id="497" Count="0" />
+      <LineId Id="327" Count="0" />
+      <LineId Id="498" Count="0" />
+      <LineId Id="496" Count="0" />
+      <LineId Id="328" Count="1" />
+      <LineId Id="341" Count="1" />
+      <LineId Id="344" Count="4" />
+      <LineId Id="502" Count="0" />
+      <LineId Id="504" Count="0" />
+      <LineId Id="349" Count="0" />
+      <LineId Id="560" Count="0" />
+      <LineId Id="503" Count="0" />
+      <LineId Id="500" Count="0" />
+      <LineId Id="406" Count="9" />
+      <LineId Id="417" Count="0" />
+      <LineId Id="562" Count="0" />
+      <LineId Id="561" Count="0" />
+      <LineId Id="418" Count="2" />
+      <LineId Id="563" Count="1" />
+      <LineId Id="433" Count="0" />
+      <LineId Id="565" Count="0" />
+      <LineId Id="434" Count="14" />
+      <LineId Id="566" Count="0" />
+      <LineId Id="449" Count="1" />
+      <LineId Id="568" Count="0" />
+      <LineId Id="570" Count="0" />
+      <LineId Id="569" Count="0" />
+      <LineId Id="567" Count="0" />
+      <LineId Id="571" Count="31" />
+      <LineId Id="483" Count="2" />
+      <LineId Id="603" Count="0" />
+      <LineId Id="605" Count="0" />
+      <LineId Id="604" Count="0" />
+      <LineId Id="486" Count="2" />
+      <LineId Id="490" Count="3" />
+      <LineId Id="489" Count="0" />
       <LineId Id="162" Count="0" />
     </LineIds>
-    <LineIds Name="SAFETY.TestSLS">
-      <LineId Id="1" Count="82" />
+    <LineIds Name="SAFETY.ScreenBlackout">
+      <LineId Id="1" Count="11" />
+    </LineIds>
+    <LineIds Name="SAFETY.TargetStates">
+      <LineId Id="1" Count="60" />
     </LineIds>
   </POU>
 </TcPlcObject>

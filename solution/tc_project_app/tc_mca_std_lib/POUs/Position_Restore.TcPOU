@@ -1,21 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
-  <POU Name="MAIN" Id="{33eb6f49-7781-4211-a70b-87ada6d80cb7}" SpecialFunc="None">
-    <Declaration><![CDATA[PROGRAM MAIN
+  <POU Name="Position_Restore" Id="{40e56698-58a2-41b0-a3fa-88bfb00f9ebf}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM Position_Restore
+VAR_INPUT
+	bRetainHandlerPresent : BOOL;
+END_VAR
 VAR
-	run1 : BOOL;
-	run2 : BOOL;
-
-    sVersion: STRING := '1.0.0';
-    aIAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF I_Axis;
-    afbAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF FB_Axis;
-    afbPneumaticAxes: ARRAY [1..GVL_APP.nPNEUMATIC_AXIS_NUM] OF FB_PneumaticAxis;
-    hmiAxisSelection: INT := 1; //Not possible to use local hmi variables for array indexes
-    hmiPneumaticAxisSelection: INT := 1;
-	retainHandlerPresent : BOOL := TRUE;	//Set true if Novram present, otherwise relying on 1s UPS
-	
-//Startup, Shutdown and UPS
-    fbUPS: FB_S_UPS_CX51x0;
+	iAxes: UINT; //index for for loops in Position recovery actions
+	bRestoreOnStartup: BOOL := TRUE;
+	bPositionRestoreDone: BOOL := FALSE;
+	afbReadEncRefSys: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_ReadParameter;
+    afbSetPosition: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_SetPosition;
+    afbReadPositionBias: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_ReadParameter;
+    afbWritePositionBias: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_WriteParameter;
+    fbGetDeviceIdentification: FB_GetDeviceIdentificationEx;
+	fbUPS: FB_S_UPS_CX51x0;
     eUpsMode: E_S_UPS_Mode := eSUPS_WrPersistData_Shutdown;
     eStartUp: (eColdStart, eReadAxisFeedbackType, eCheckReadDone, eExecuteRestore, eCheckRestore, eFinishRestore);
     bAllEncRefValid : BOOL:= FALSE;
@@ -24,85 +23,16 @@ VAR
 	restoreCounterMax: UINT:=10;
     bExecuteReadEncRefSys: BOOL := FALSE;
     nRetry: INT;
-    iAxes: UINT; //index for for loops in Position recovery actions
-    afbReadEncRefSys: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_ReadParameter;
-    afbSetPosition: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_SetPosition;
-    afbReadPositionBias: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_ReadParameter;
-    afbWritePositionBias: ARRAY [1..GVL_APP.nAXIS_NUM] OF MC_WriteParameter;
-    fbGetDeviceIdentification: FB_GetDeviceIdentificationEx;
-	
-	
-	
-END_VAR
-
-VAR
-    bRestoreOnStartup: BOOL := TRUE;
-	bPositionRestoreDone: BOOL := FALSE;
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[//POSITION_RECOVERY();
-
-
-PROG();
-AXES();
-
-RESTORE_POSITIONS();
-
-IF bPositionRestoreDone THEN
-	STORE_PERSISTENT();
-END_IF
-
-
-
-
-	
-
-]]></ST>
+      <ST><![CDATA[CHECK_UPS();]]></ST>
     </Implementation>
-    <Folder Name="POSITION_RECOVERY" Id="{3561f6ef-e145-4ed3-9839-f17334bd2d97}" />
-    <Action Name="AXES" Id="{7eb32732-9b53-4934-8cd9-20ba971dd8ff}">
-      <Implementation>
-        <ST><![CDATA[//First cycle, assign FB_axis to interface array
-IF _TaskInfo[fbGetCurTaskIndex.index].FirstCycle THEN
-    FOR GVL.iAxis := 1 TO GVL_APP.nAXIS_NUM DO
-        afbAxes[GVL.iAxis].stAxis REF= astAxes[GVL.iAxis];
-        aIAxes[GVL.iAxis] := afbAxes[GVL.iAxis];
-    END_FOR
-    //Custom axis types defined and linked to aiAxes here
-      //FB_CustomAxis extends FB_axis
-        //fbCustomAxis.stAxis REF= astAxes[x];
-        //aIAxes[x] := fbCustomAxis;
-END_IF
-
-//Execute FB_Axis logic
-FOR GVL.iAxis := 1 TO GVL_APP.nAXIS_NUM DO
-    aIAxes[GVL.iAxis].Run();
-END_FOR
-
-//Execute Pneumatic Axis logic
-FOR GVL.iPneumaticAxis := 1 TO GVL_APP.nPNEUMATIC_AXIS_NUM DO
-    afbPneumaticAxes[GVL.iPneumaticAxis](stPneumaticAxisStruct := GVL.astPneumaticAxes[GVL.iPneumaticAxis]);
-END_FOR
-
-]]></ST>
-      </Implementation>
-    </Action>
-    <Action Name="CHECK_UPS" Id="{f0f28f50-53b8-4f73-b0f5-6d7ce4c1636f}" FolderPath="POSITION_RECOVERY\">
+    <Action Name="CHECK_UPS" Id="{f0f28f50-53b8-4f73-b0f5-6d7ce4c1636f}">
       <Implementation>
         <ST><![CDATA[fbUPS(eUpsMode := eUpsMode);
 
-FOR iAxes := 1 TO GVL_APP.nAXIS_NUM DO
-    //Read encoder position BIAS
-    IF astAxes[iAxes].stStatus.bAxisInitialized THEN
-        afbReadPositionBias[iAxes](Axis := GVL.astAxes[iAxes].Axis,
-                        Enable := TRUE,
-                        ReadMode:= READMODE_CYCLIC,
-                        ParameterNumber := E_AxisParameters.AxisEncoderOffset);
-    END_IF
-END_FOR
-
-IF retainHandlerPresent AND bPositionRestoreDone THEN
+IF bretainHandlerPresent AND bPositionRestoreDone THEN
 	bRestoreOnStartup := TRUE;
     STORE_PERSISTENT();
     RETURN;
@@ -122,7 +52,7 @@ END_IF
 ]]></ST>
       </Implementation>
     </Action>
-    <Action Name="POSITION_RECOVERY" Id="{28e203b7-aea5-42d0-980d-12a6841f9d22}" FolderPath="POSITION_RECOVERY\">
+    <Action Name="POSITION_RECOVERY" Id="{28e203b7-aea5-42d0-980d-12a6841f9d22}">
       <Implementation>
         <ST><![CDATA[fbGetDeviceIdentification(bExecute := TRUE);
 IF (fbGetDeviceIdentification.stDevIdent.strHardwareSerialNo <> '') THEN
@@ -132,29 +62,7 @@ END_IF
 ]]></ST>
       </Implementation>
     </Action>
-    <Action Name="PROG" Id="{5d03ebbb-2a47-4890-ad6d-e82daf72dc51}">
-      <Implementation>
-        <ST><![CDATA[//Get task index for Axes parameters initialization.
-GVL.fbGetCurTaskIndex();
-
-//Call the programs that are defined in the "Application Specific" folder.
-//Create as many programs in that folder as axes and applications you have or need
-
-//Axes initial parameters and program
-//Axis_Template();
-//Group_Template();
-//Pneumatics_Template();
-
-//Application program calls
-//Application_Template();
-
-
-fbEventLogger();
-Axis1();
-]]></ST>
-      </Implementation>
-    </Action>
-    <Action Name="RESTORE_POSITIONS" Id="{0c7ee537-7bd9-4833-b428-c17cbb57e893}" FolderPath="POSITION_RECOVERY\">
+    <Action Name="RESTORE_POSITIONS" Id="{0c7ee537-7bd9-4833-b428-c17cbb57e893}">
       <Implementation>
         <ST><![CDATA[//This ACT will restore the position of an incremental axis on startup with the act position it read before losing power.
 //It checks the type of axis, 0=incremental, and that the axis was stationary at shut down.
@@ -326,7 +234,7 @@ END_IF
 ]]></ST>
       </Implementation>
     </Action>
-    <Action Name="STORE_PERSISTENT" Id="{cb5c9254-2e5f-47b1-9baa-10e728a961b0}" FolderPath="POSITION_RECOVERY\">
+    <Action Name="STORE_PERSISTENT" Id="{cb5c9254-2e5f-47b1-9baa-10e728a961b0}">
       <Implementation>
         <ST><![CDATA[FOR iAxes := 1 TO GVL_APP.nAXIS_NUM DO
     //Read encoder position BIAS
@@ -356,35 +264,20 @@ END_FOR
 ]]></ST>
       </Implementation>
     </Action>
-    <LineIds Name="MAIN">
-      <LineId Id="3" Count="4" />
-      <LineId Id="9" Count="1" />
-      <LineId Id="12" Count="9" />
-      <LineId Id="2" Count="0" />
-    </LineIds>
-    <LineIds Name="MAIN.AXES">
-      <LineId Id="2" Count="21" />
+    <LineIds Name="Position_Restore">
       <LineId Id="1" Count="0" />
     </LineIds>
-    <LineIds Name="MAIN.CHECK_UPS">
-      <LineId Id="2" Count="28" />
-      <LineId Id="1" Count="0" />
+    <LineIds Name="Position_Restore.CHECK_UPS">
+      <LineId Id="1" Count="19" />
     </LineIds>
-    <LineIds Name="MAIN.POSITION_RECOVERY">
-      <LineId Id="2" Count="4" />
-      <LineId Id="1" Count="0" />
+    <LineIds Name="Position_Restore.POSITION_RECOVERY">
+      <LineId Id="1" Count="5" />
     </LineIds>
-    <LineIds Name="MAIN.PROG">
-      <LineId Id="2" Count="16" />
-      <LineId Id="1" Count="0" />
+    <LineIds Name="Position_Restore.RESTORE_POSITIONS">
+      <LineId Id="1" Count="167" />
     </LineIds>
-    <LineIds Name="MAIN.RESTORE_POSITIONS">
-      <LineId Id="2" Count="166" />
-      <LineId Id="1" Count="0" />
-    </LineIds>
-    <LineIds Name="MAIN.STORE_PERSISTENT">
-      <LineId Id="2" Count="24" />
-      <LineId Id="1" Count="0" />
+    <LineIds Name="Position_Restore.STORE_PERSISTENT">
+      <LineId Id="1" Count="25" />
     </LineIds>
   </POU>
 </TcPlcObject>

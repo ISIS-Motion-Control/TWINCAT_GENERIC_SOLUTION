@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
   <DUT Name="E_PendantControl" Id="{53d4856a-6fd2-4337-8927-d023770e2e27}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 TYPE E_PendantControl :

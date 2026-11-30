@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
+  <POU Name="FB_TestSLS" Id="{4262f6d2-7350-48cc-ad30-dc1e31a12ae6}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_TestSLS
+VAR_INPUT
+	bRunTest		: POINTER TO BOOL;	//Run test bool, pointer so that test can clear it
+	bModePermit		: BOOL;				//Additional mode permit signal (e.g. maintenance mode)
+	iAxisNumber		: UINT;				//Axis to run test on
+	fTestVelocity	: LREAL;			//Velocity setpoint for test
+END_VAR
+VAR_OUTPUT
+	bErrorRestoreVelo: BOOL;			//Error restoring original max velocity
+	bTestRunning	: BOOL;				//Test running status bit
+END_VAR
+VAR
+	iSlsTestState: INT :=0;
+	fSlsLatchVelo : LREAL;
+	fSlsLatchMaxVelo : LREAL;
+	tonSlsDelay : TON;
+	tonSlsTest : TON;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF bRunTest^ AND NOT bModePermit THEN
+	bRunTest^ := FALSE;		//Prevent the test if not in the correct mode
+END_IF
+
+tonSlsDelay(PT:=T#200MS);	//State change delay timer
+tonSlsTest(PT:=T#1S);		//Move timer
+
+CASE iSlsTestState OF
+	0:	//Check for bRunTest
+		IF bRunTest^ THEN
+			iSlsTestState := 1;
+			fSlsLatchVelo := astAxes[iAxisNumber].stControl.fVelocity;
+			fSlsLatchMaxVelo := astAxes[iAxisNumber].stConfig.fVeloMax;
+			bErrorRestoreVelo:= FALSE;
+			bTestRunning:= TRUE;
+		END_IF
+		
+		
+	1: //Override max velo
+		GVL.astAxes[iAxisNumber].stControl.eCommand:= E_MotionFunctions.eWriteParameter;
+		GVL.astAxes[iAxisNumber].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;
+		GVL.astAxes[iAxisNumber].stConfig.fWriteAxisParameter := 3.5;
+		GVL.astAxes[iAxisNumber].stControl.bExecute:= TRUE;
+		tonSlsDelay.IN:= TRUE;
+		iSlsTestState:= 2;
+		
+		
+	2: //Wait for max velo override
+		IF tonSlsDelay.Q THEN
+			tonSlsDelay.IN:= FALSE;
+			GVL.astAxes[iAxisNumber].stControl.bReinitialiseNcParameters:= TRUE;
+			iSlsTestState:= 3;					
+		END_IF
+		
+	3:	//Send move command
+		GVL.astAxes[iAxisNumber].stControl.fVelocity:= fTestVelocity;
+		GVL.astAxes[iAxisNumber].stControl.eCommand:= E_MotionFunctions.eLocalMoveVelocity;
+		GVL.astAxes[iAxisNumber].stControl.bExecute:= TRUE;
+		tonSlsTest.IN:= TRUE;
+		iSlsTestState:= 4;
+
+	4:
+		IF tonSlsTest.Q THEN
+			tonSlsTest.IN:= FALSE;
+			GVL.astAxes[iAxisNumber].stControl.bHalt:= TRUE;	//Stop the move (if it didn't trip SLS)
+			iSlsTestState:= 5;					
+		END_IF
+		
+	5: //Set MAX velo back
+		GVL.astAxes[iAxisNumber].stControl.eCommand:= E_MotionFunctions.eWriteParameter;
+		GVL.astAxes[iAxisNumber].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;
+		GVL.astAxes[iAxisNumber].stConfig.fWriteAxisParameter := fSlsLatchMaxVelo;
+		GVL.astAxes[iAxisNumber].stControl.fVelocity:= fSlsLatchVelo;
+		GVL.astAxes[iAxisNumber].stControl.bExecute:= TRUE;
+		tonSlsDelay.IN:= TRUE;
+		iSlsTestState:= 6;
+	
+	6:
+		IF tonSlsDelay.Q THEN
+			tonSlsDelay.IN:= FALSE;
+			iSlsTestState:= 7;					
+		END_IF
+		
+	7:
+		GVL.astAxes[iAxisNumber].stControl.eCommand:= E_MotionFunctions.eReadParameter;
+		GVL.astAxes[iAxisNumber].stConfig.eAxisParameters:= E_AxisParameters.AxisMaxVelocity;		
+		GVL.astAxes[iAxisNumber].stControl.bExecute:= TRUE;
+		tonSlsDelay.IN:= TRUE;
+		iSlsTestState:= 8;
+		
+	8:		
+		IF tonSlsDelay.Q THEN
+			tonSlsDelay.IN:= FALSE;
+			iSlsTestState:= 9;					
+		END_IF
+		
+	9: //Cleanup, finish test, set error bit if velocity not restored
+		bRunTest^:= FALSE;
+		GVL.astAxes[iAxisNumber].stControl.bReinitialiseNcParameters:= TRUE;
+		iSlsTestState:= 0;
+		IF NOT (GVL.astAxes[iAxisNumber].stConfig.fReadAxisParameter = fSlsLatchMaxVelo) THEN
+			bErrorRestoreVelo:= TRUE;
+		END_IF
+		bTestRunning:= FALSE;
+END_CASE]]></ST>
+    </Implementation>
+    <LineIds Name="FB_TestSLS">
+      <LineId Id="1" Count="84" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

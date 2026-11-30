@@ -983,7 +983,7 @@ External Setpoint Generation:
 		</DataType>
 	</DataTypes>
 	<Project GUID="{FB261665-FD20-4BF2-97F8-2854C82B752D}" Name="tc_project_app" PrjFilePath="..\..\tc_project_app\tc_project_app.plcproj" TmcFilePath="..\..\tc_project_app\tc_project_app.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" ClearInvalidPersist="true" SymbolicMapping="true">
-		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{C304FF9C-05BA-5F59-3783-D424DB72044C}" TmcPath="tc_project_app\tc_project_app.tmc">
+		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{F7BEA4C1-3488-CFB0-E47C-1A510C89BA4A}" TmcPath="tc_project_app\tc_project_app.tmc">
 			<Name>tc_project_app Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="8" AreaNo="4">
@@ -1075,7 +1075,6 @@ External Setpoint Generation:
 				</Var>
 				<Var>
 					<Name>SAFETY.Mute_AccessPoints</Name>
-					<Comment><![CDATA[Maintenance muting]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -1874,86 +1873,6 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>SAFETY.MS2.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS2.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS2.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS2.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS3.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS3.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS3.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS3.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS4.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS4.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS4.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS4.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS5.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS5.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS5.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS5.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS6.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS6.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS6.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS6.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
 					<Name>SAFETY.MS7.Ch1</Name>
 					<Type>BIT</Type>
 				</Var>
@@ -1983,38 +1902,6 @@ External Setpoint Generation:
 				</Var>
 				<Var>
 					<Name>SAFETY.LC1.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC2.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC2.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC2.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC2.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC3.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC3.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC3.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.LC3.Output</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -2156,7 +2043,6 @@ External Setpoint Generation:
 				</Var>
 				<Var>
 					<Name>SAFETY.AccessPointCrossed</Name>
-					<Comment><![CDATA[Pendant statuses]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -2257,11 +2143,11 @@ External Setpoint Generation:
 				</Var>
 				<Var>
 					<Name>SAFETY.HMI_ErrorAckButton</Name>
-					<Comment><![CDATA[Physical input device]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
 					<Name>GVL.astAxes[1].stStatus.bSTOActive</Name>
+					<Comment><![CDATA[Linked to the safety project if in use]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>

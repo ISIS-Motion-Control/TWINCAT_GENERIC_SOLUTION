@@ -31,7 +31,7 @@ END_VAR
 
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[bLocalMode:= SAFETY.inLocalMode;
+      <ST><![CDATA[bLocalMode:= SAFETY.bValidPendantMode;
 fbLocalModeRTrig(CLK := bLocalMode);
 fbLocalModeFTrig(CLK := bLocalMode);
 
@@ -44,9 +44,7 @@ IF ketop.keys[E_PendantControl.Stop] OR NOT bLocalMode THEN
 	eHmiControl := E_PendantControl.Stop;
 END_IF
 
-
-//This is dumb code, sort it out cause stop only runs in local mode anyway
-IF ketop.keys[E_PendantControl.Stop] OR NOT bLocalMode THEN
+IF ketop.keys[E_PendantControl.Stop] THEN
 	eHmiControl := E_PendantControl.Stop;
 END_IF
 
@@ -159,6 +157,8 @@ CASE eHmiControl OF
 			ELSE 
 				eHmiControl := E_PendantControl.Stop;
 			END_IF
+		ELSE
+			eHmiControl := E_PendantControl.Default;
 		END_IF
 
 END_CASE
@@ -254,53 +254,22 @@ astAxes[iHmiAxisSelection].stControl.bExecute := TRUE;]]></ST>
       </Implementation>
     </Action>
     <LineIds Name="Pendant">
-      <LineId Id="3" Count="11" />
-      <LineId Id="297" Count="1" />
-      <LineId Id="293" Count="0" />
-      <LineId Id="295" Count="1" />
-      <LineId Id="294" Count="0" />
-      <LineId Id="15" Count="2" />
-      <LineId Id="179" Count="0" />
-      <LineId Id="190" Count="9" />
-      <LineId Id="29" Count="2" />
-      <LineId Id="210" Count="1" />
-      <LineId Id="213" Count="2" />
-      <LineId Id="212" Count="0" />
-      <LineId Id="34" Count="2" />
-      <LineId Id="221" Count="4" />
-      <LineId Id="39" Count="2" />
-      <LineId Id="226" Count="4" />
-      <LineId Id="44" Count="2" />
-      <LineId Id="231" Count="4" />
-      <LineId Id="49" Count="2" />
-      <LineId Id="236" Count="6" />
-      <LineId Id="56" Count="43" />
-      <LineId Id="243" Count="8" />
-      <LineId Id="113" Count="2" />
-      <LineId Id="292" Count="0" />
-      <LineId Id="116" Count="0" />
-      <LineId Id="252" Count="39" />
-      <LineId Id="2" Count="0" />
+      <LineId Id="1" Count="173" />
     </LineIds>
     <LineIds Name="Pendant.Jog">
-      <LineId Id="3" Count="1" />
-      <LineId Id="2" Count="0" />
+      <LineId Id="1" Count="2" />
     </LineIds>
     <LineIds Name="Pendant.ResetParameters">
-      <LineId Id="2" Count="3" />
-      <LineId Id="1" Count="0" />
+      <LineId Id="1" Count="4" />
     </LineIds>
     <LineIds Name="Pendant.ToggleSWLimits">
-      <LineId Id="2" Count="1" />
-      <LineId Id="1" Count="0" />
+      <LineId Id="1" Count="2" />
     </LineIds>
     <LineIds Name="Pendant.Tweak">
-      <LineId Id="3" Count="2" />
-      <LineId Id="2" Count="0" />
+      <LineId Id="1" Count="3" />
     </LineIds>
     <LineIds Name="Pendant.WriteToSWLimit">
-      <LineId Id="2" Count="0" />
-      <LineId Id="1" Count="0" />
+      <LineId Id="1" Count="1" />
     </LineIds>
   </POU>
 </TcPlcObject>
