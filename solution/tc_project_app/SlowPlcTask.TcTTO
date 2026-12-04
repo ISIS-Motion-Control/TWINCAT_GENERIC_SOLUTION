@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
+  <Task Name="SlowPlcTask" Id="{bffac880-1b99-4bb8-a84b-1461bfe982d4}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>50000</CycleTime>
+    <Priority>11</Priority>
+    <PouCall>
+      <Name>ConditionMonitoring</Name>
+    </PouCall>
+    <TaskFBGuid>{bf385b7a-4a46-40f4-a4a1-9e23828d41f0}</TaskFBGuid>
+    <Fb_init>{85c1d895-f3e3-4a79-aab1-087d397b9eaa}</Fb_init>
+    <Fb_exit>{f56aa27a-fba1-4c21-b412-7cf695567522}</Fb_exit>
+    <CycleUpdate>{c86a739c-1f53-4693-9334-3b57b020503c}</CycleUpdate>
+    <PostCycleUpdate>{3534006e-f698-432c-92ad-6fabb2d443f5}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

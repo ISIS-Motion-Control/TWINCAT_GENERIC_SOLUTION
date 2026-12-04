@@ -3,20 +3,44 @@
   "WorkspaceRootPath": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\I_Axis.TcIO@stAxis||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
-      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\I_Axis.TcIO@stAxis||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisConditionMonitoring.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisConditionMonitoring.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@stAxis||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
-      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@stAxis||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\ConditionMonitoring.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\POUs\\ConditionMonitoring.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\Library Manager||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
-      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\Library Manager||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\GVLs\\GVL.TcGVL||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\GVLs\\GVL.TcGVL||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mParameters_ReadParameter||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
-      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mParameters_ReadParameter||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisPersistent.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisPersistent.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\MAIN.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\POUs\\MAIN.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\GVLs\\GVL_APP.TcGVL||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\GVLs\\GVL_APP.TcGVL||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisStruct.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisStruct.TcDUT||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\PROG.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\POUs\\PROG.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\PANEL.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\POUs\\PANEL.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\AXES.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|solutionrelative:solution\\tc_project_app\\POUs\\AXES.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FB261665-FD20-4BF2-97F8-2854C82B752D}|solution\\tc_project_app\\tc_project_app.plcproj|C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\SAFETY.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
@@ -75,51 +99,121 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "FB_Axis.stAxis",
-              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@stAxis",
-              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@stAxis",
-              "ToolTip": "stAxis [solution.tc_project_app.FB_Axis]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-30T15:13:44.136Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Library Manager",
-              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\Library Manager",
-              "RelativeDocumentMoniker": "solution\\tc_project_app\\Library Manager",
-              "ToolTip": "References [solution.tc_project_app]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-30T15:13:26.345Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "FB_Axis.mParameters_ReadParameter",
-              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mParameters_ReadParameter",
-              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mParameters_ReadParameter",
-              "ToolTip": "mParameters_ReadParameter [solution.tc_project_app.FB_Axis.Parameter Methods]",
+              "Title": "ST_AxisPersistent",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisPersistent.TcDUT",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisPersistent.TcDUT",
+              "ToolTip": "ST_AxisPersistent [solution.tc_project_app]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-30T15:13:10.659Z",
+              "WhenOpened": "2026-12-01T09:43:52.34Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MAIN",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\MAIN.TcPOU",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\MAIN.TcPOU",
+              "ToolTip": "MAIN [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-01T09:43:44.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ST_AxisStruct",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisStruct.TcDUT",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisStruct.TcDUT",
+              "ToolTip": "ST_AxisStruct [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:46:26.225Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "I_Axis.stAxis",
-              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\I_Axis.TcIO@stAxis",
-              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\I_Axis.TcIO@stAxis",
-              "ToolTip": "stAxis [solution.tc_project_app.I_Axis]",
+              "Title": "ST_AxisConditionMonitoring",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisConditionMonitoring.TcDUT",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\DUTs\\Axis_Structures\\ST_AxisConditionMonitoring.TcDUT",
+              "ToolTip": "ST_AxisConditionMonitoring [solution.tc_project_app]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-30T15:12:39.141Z",
+              "WhenOpened": "2026-11-30T15:46:24.283Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "GVL_APP",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\GVLs\\GVL_APP.TcGVL",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\GVLs\\GVL_APP.TcGVL",
+              "ToolTip": "GVL_APP [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:45:27.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GVL",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\GVLs\\GVL.TcGVL",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\GVLs\\GVL.TcGVL",
+              "ToolTip": "GVL [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:45:23.25Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{94c070b9-db0b-4415-9311-bac4eef266f5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConditionMonitoring",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\ConditionMonitoring.TcPOU",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\ConditionMonitoring.TcPOU",
+              "ToolTip": "ConditionMonitoring [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:41:24.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AXES",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\AXES.TcPOU",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\AXES.TcPOU",
+              "ToolTip": "AXES [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:35:46.113Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PANEL",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\PANEL.TcPOU",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\PANEL.TcPOU",
+              "ToolTip": "PANEL [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:34:09.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PROG",
+              "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\PROG.TcPOU",
+              "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\PROG.TcPOU",
+              "ToolTip": "PROG [solution.tc_project_app]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-30T15:34:06.649Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "SAFETY.ScreenBlackout",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\SAFETY.TcPOU@ScreenBlackout",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\SAFETY.TcPOU@ScreenBlackout",
@@ -130,7 +224,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 12,
               "Title": "SAFETY.TargetStates",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\SAFETY.TcPOU@TargetStates",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\SAFETY.TcPOU@TargetStates",
@@ -141,7 +235,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 13,
               "Title": "Axis_Template",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\Application_Specific\\Axes\\Axis_Template.TcPOU",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\Application_Specific\\Axes\\Axis_Template.TcPOU",
@@ -152,7 +246,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "Pendant",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Pendant\\Pendant.TcPOU",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Pendant\\Pendant.TcPOU",
@@ -163,7 +257,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 14,
               "Title": "FB_Axis.mSafety_Resets",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_Resets",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_Resets",
@@ -174,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 18,
               "Title": "Axis1",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\Application_Specific\\Axes\\Axis1.TcPOU",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\Application_Specific\\Axes\\Axis1.TcPOU",
@@ -185,7 +279,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 17,
               "Title": "FB_Axis.mSafety_StopAndDisable",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_StopAndDisable",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_StopAndDisable",
@@ -196,7 +290,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 15,
               "Title": "FB_Axis.mSafety_Collision",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_Collision",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\Motion\\FB_Axis.TcPOU@mSafety_Collision",
@@ -207,7 +301,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 19,
               "Title": "FB_ReadCOE",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\tc_mca_std_lib\\POUs\\CoeRW\\FB_ReadCOE.TcPOU",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\tc_mca_std_lib\\POUs\\CoeRW\\FB_ReadCOE.TcPOU",
@@ -218,7 +312,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 10,
               "Title": "SAFETY",
               "DocumentMoniker": "C:\\Local Docs\\TwinCAT Projects\\Generic Solution Development\\TWINCAT_GENERIC_SOLUTION\\solution\\tc_project_app\\POUs\\SAFETY.TcPOU",
               "RelativeDocumentMoniker": "solution\\tc_project_app\\POUs\\SAFETY.TcPOU",

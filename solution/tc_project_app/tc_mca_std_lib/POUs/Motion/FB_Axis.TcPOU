@@ -1657,8 +1657,7 @@ EndOfCycle();
       </Implementation>
     </Method>
     <Property Name="stAxis" Id="{967c7c62-771d-4aab-90d5-0b2eb60c3a9a}">
-      <Declaration><![CDATA[PROPERTY stAxis : REFERENCE TO ST_AxisStruct
-]]></Declaration>
+      <Declaration><![CDATA[PROPERTY stAxis : REFERENCE TO ST_AxisStruct]]></Declaration>
       <Get Name="Get" Id="{b74d1b4a-a6d4-4cc3-a467-e54c502bb2be}">
         <Declaration><![CDATA[VAR
 END_VAR

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.12">
+  <DUT Name="ST_AxisConditionMonitoring" Id="{40b8297f-ec65-45ff-bc5f-4c1dae4e79b9}">
+    <Declaration><![CDATA[TYPE ST_AxisConditionMonitoring :
+STRUCT
+	fDistanceMoved : LREAL;
+	fDistanceMovedSinceLastService	: LREAL;
+	
+	
+	bServiced : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

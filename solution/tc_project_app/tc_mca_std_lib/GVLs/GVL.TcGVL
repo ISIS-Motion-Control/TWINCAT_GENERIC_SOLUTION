@@ -26,6 +26,8 @@
     afbAxes: ARRAY [1..GVL_APP.nAXIS_NUM] OF FB_Axis;
 	iAxis: UINT; //Index for for loops while going through axes
 	
+	
+	
     afbPneumaticAxes: ARRAY [1..GVL_APP.nPNEUMATIC_AXIS_NUM] OF FB_PneumaticAxis;
 	iPneumaticAxis: UINT := 1; //Index for for loops while going through pneumatic axes
 END_VAR
@@ -35,6 +37,10 @@ VAR_GLOBAL CONSTANT
     nMAX_AXIS_GROUP_NAME: UINT := 32;
 	nMAX_AXES_PER_GROUP: INT := 9;	nMAX_SAFETY_NAME: UINT := 32;
 	nMAX_LOCATION_NAME: UINT := 32;
+END_VAR
+
+VAR_GLOBAL RETAIN
+	astRetainAxisConditionMonitoring: ARRAY [1..GVL_APP.nAXIS_NUM] OF ST_AxisConditionMonitoring;	//Retain variable for easier data control
 END_VAR
 
 ]]></Declaration>

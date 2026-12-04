@@ -981,11 +981,277 @@ External Setpoint Generation:
 				</Relation>
 			</Relations>
 		</DataType>
+		<DataType>
+			<Name GUID="{FD24B8C7-7193-A603-F093-673D3EBB8076}" AutoDeleteType="true">ST_AxisConditionMonitoring</Name>
+			<BitSize>8</BitSize>
+			<SubItem>
+				<Name>bTest</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000030}">BOOL</Type>
+				<BitSize>8</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name IecBaseType="true">ARRAY [1..1] OF ST_AxisConditionMonitoring</Name>
+			<Comment><![CDATA[Retain variable for easier data control]]></Comment>
+			<BitSize>8</BitSize>
+			<BaseType GUID="{FD24B8C7-7193-A603-F093-673D3EBB8076}">ST_AxisConditionMonitoring</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>1</Elements>
+			</ArrayInfo>
+		</DataType>
 	</DataTypes>
 	<Project GUID="{FB261665-FD20-4BF2-97F8-2854C82B752D}" Name="tc_project_app" PrjFilePath="..\..\tc_project_app\tc_project_app.plcproj" TmcFilePath="..\..\tc_project_app\tc_project_app.tmc" ReloadTmc="true" AmsPort="852" FileArchiveSettings="#x000e" ClearInvalidPersist="true" SymbolicMapping="true">
-		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{F7BEA4C1-3488-CFB0-E47C-1A510C89BA4A}" TmcPath="tc_project_app\tc_project_app.tmc">
+		<Instance Id="#x08502040" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{FE27EAF5-5ADB-FD62-3EC2-E082F86A3CA3}" TmcPath="tc_project_app\tc_project_app.tmc">
 			<Name>tc_project_app Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+			<Vars VarGrpType="8" ContextId="1" AreaNo="20">
+				<Name>SlowPlcTask Retains</Name>
+				<Var>
+					<Name>GVL.astRetainAxisConditionMonitoring</Name>
+					<Comment><![CDATA[Retain variable for easier data control]]></Comment>
+					<Type GUID="{6371C1DA-3801-7D46-A173-B02661FCBE0F}">ARRAY [1..1] OF ST_AxisConditionMonitoring</Type>
+					<InOut>7</InOut>
+				</Var>
+				<Var>
+					<Name>GVL.astAxes[1].stConditionMonitoring.bTest</Name>
+					<Type>BOOL</Type>
+					<InOut>7</InOut>
+				</Var>
+			</Vars>
+			<Vars VarGrpType="2" ContextId="1" AreaNo="17">
+				<Name>SlowPlcTask Outputs</Name>
+				<Var>
+					<Name>GVL.astAxes[1].Axis.PlcToNc</Name>
+					<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
+				</Var>
+			</Vars>
+			<Vars VarGrpType="1" ContextId="1" AreaNo="16">
+				<Name>SlowPlcTask Inputs</Name>
+				<Var>
+					<Name>SAFETY.MS7.Ch1</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MS7.Ch2</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MS7.inError</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MS7.Output</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.PendantEnable.Ch1</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.PendantEnable.Ch2</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.PendantEnable.inError</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.PendantEnable.Output</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SearchAndLock.Ch1</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SearchAndLock.Ch2</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SearchAndLock.inError</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SearchAndLock.Output</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Hmi_Maintenance.Ch1</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Hmi_Maintenance.Ch2</Name>
+					<Type>BIT</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Hmi_Maintenance.inError</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Hmi_Maintenance.Output</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q1Q2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q3Q4</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SPB1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SPB2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HmiRb</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HmiLocal</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HmiNormal</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SampleAreaSearched_Downstream</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SampleAreaSearched_Upstream</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.EDMErr_NonSampleArea</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.EDMErr_SampleArea</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q1</Name>
+					<Comment><![CDATA[Output Devices]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q3</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.Q4</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SB1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SB2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS1_1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS1_2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS2_1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS2_2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS3_1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MSS3_2</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.RCU</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HmiTripped</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HmiMaintenance</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.AccessPointCrossed</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.AccessPointsMuted</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.PendantMuted</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SLS_Muted</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.SAMPLE_MOTION_PERMIT</Name>
+					<Comment><![CDATA[signal from the sto control to send a stop command]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MOTION_PERMIT</Name>
+					<Comment><![CDATA[Not in use?]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.NON_SAMPLE_MOTION_PERMIT</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.MotionIsolator</Name>
+					<Comment><![CDATA[Physical isolator on side of panel]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL.astAxes[1].stStatus.bSTOActive</Name>
+					<Comment><![CDATA[Linked to the safety project if in use]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL.astAxes[1].stInputs.bLimitFwd</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL.astAxes[1].stInputs.bLimitBwd</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL.astAxes[1].stInputs.bHomeSensor</Name>
+					<Comment><![CDATA[Reference signal for homing]]></Comment>
+					<Type>BOOL</Type>
+				</Var>
+			</Vars>
 			<Vars VarGrpType="8" AreaNo="4">
 				<Name>PlcTask Retains</Name>
 				<Var>
@@ -1009,10 +1275,6 @@ External Setpoint Generation:
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
-				<Var>
-					<Name>SAFETY.RUN</Name>
-					<Type>BOOL</Type>
-				</Var>
 				<Var>
 					<Name>SAFETY.SafetyTargets[1].RUN</Name>
 					<Type>BOOL</Type>
@@ -1070,7 +1332,19 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
+					<Name>SAFETY.RUN</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
 					<Name>SAFETY.ERRACK</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HMI_ErrorAckLight</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>SAFETY.HMI_SafetyRunLight</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -1084,18 +1358,6 @@ External Setpoint Generation:
 				<Var>
 					<Name>SAFETY.Mute_SLS</Name>
 					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HMI_ErrorAckLight</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HMI_SafetyRunLight</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL.astAxes[1].Axis.PlcToNc</Name>
-					<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
 				</Var>
 			</Vars>
 			<Vars VarGrpType="1">
@@ -1857,6 +2119,10 @@ External Setpoint Generation:
 					<Type>USINT</Type>
 				</Var>
 				<Var>
+					<Name>SAFETY.inMode_Maintenance</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
 					<Name>SAFETY.MS1.Ch1</Name>
 					<Type>BIT</Type>
 				</Var>
@@ -1870,22 +2136,6 @@ External Setpoint Generation:
 				</Var>
 				<Var>
 					<Name>SAFETY.MS1.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS7.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS7.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS7.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MS7.Output</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -1921,91 +2171,6 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>SAFETY.PendantEnable.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.PendantEnable.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.PendantEnable.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.PendantEnable.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SearchAndLock.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SearchAndLock.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SearchAndLock.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SearchAndLock.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Hmi_Maintenance.Ch1</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Hmi_Maintenance.Ch2</Name>
-					<Type>BIT</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Hmi_Maintenance.inError</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Hmi_Maintenance.Output</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q1Q2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q3Q4</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SPB1</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SPB2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HmiRb</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HmiLocal</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HmiNormal</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.EstopsHealthy</Name>
-					<Comment><![CDATA[Status Signals]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.inMode_Maintenance</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
 					<Name>SAFETY.inMode_Local</Name>
 					<Type>BOOL</Type>
 				</Var>
@@ -2018,15 +2183,8 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>SAFETY.IncidentSlitsSwitch</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SampleAreaSearched_Downstream</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SampleAreaSearched_Upstream</Name>
+					<Name>SAFETY.EstopsHealthy</Name>
+					<Comment><![CDATA[Status Signals]]></Comment>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -2034,111 +2192,7 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>SAFETY.EDMErr_NonSampleArea</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.EDMErr_SampleArea</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.AccessPointCrossed</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.AccessPointsMuted</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.PendantMuted</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SLS_Muted</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SAMPLE_MOTION_PERMIT</Name>
-					<Comment><![CDATA[signal from the sto control to send a stop command]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MOTION_PERMIT</Name>
-					<Comment><![CDATA[Not in use?]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.NON_SAMPLE_MOTION_PERMIT</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MotionIsolator</Name>
-					<Comment><![CDATA[Physical isolator on side of panel]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q1</Name>
-					<Comment><![CDATA[Output Devices]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q3</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.Q4</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SB1</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.SB2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS1_1</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS1_2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS2_1</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS2_2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS3_1</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.MSS3_2</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.RCU</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
 					<Name>SAFETY.HmiRbLight</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HmiTripped</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>SAFETY.HmiMaintenance</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -2146,21 +2200,7 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>GVL.astAxes[1].stStatus.bSTOActive</Name>
-					<Comment><![CDATA[Linked to the safety project if in use]]></Comment>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL.astAxes[1].stInputs.bLimitFwd</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL.astAxes[1].stInputs.bLimitBwd</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL.astAxes[1].stInputs.bHomeSensor</Name>
-					<Comment><![CDATA[Reference signal for homing]]></Comment>
+					<Name>SAFETY.IncidentSlitsSwitch</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -2506,9 +2546,19 @@ External Setpoint Generation:
 					<Priority>10</Priority>
 					<CycleTime>10000000</CycleTime>
 				</Context>
+				<Context>
+					<Id>1</Id>
+					<Name>SlowPlcTask</Name>
+					<ManualConfig>
+						<OTCID>#x02010060</OTCID>
+					</ManualConfig>
+					<Priority>11</Priority>
+					<CycleTime>50000000</CycleTime>
+				</Context>
 			</Contexts>
 			<TaskPouOids>
 				<TaskPouOid Prio="10" OTCID="#x08502041"/>
+				<TaskPouOid Prio="11" OTCID="#x08502042"/>
 			</TaskPouOids>
 		</Instance>
 	</Project>
@@ -2516,7 +2566,7 @@ External Setpoint Generation:
 		<OwnerA Name="tc_project_app Instance">
 			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis1">
 				<Link VarA="PlcTask Inputs^GVL.astAxes[1].Axis.NcToPlc" VarB="Outputs^ToPlc"/>
-				<Link VarA="PlcTask Outputs^GVL.astAxes[1].Axis.PlcToNc" VarB="Inputs^FromPlc"/>
+				<Link VarA="SlowPlcTask Outputs^GVL.astAxes[1].Axis.PlcToNc" VarB="Inputs^FromPlc"/>
 			</OwnerB>
 		</OwnerA>
 	</Mappings>

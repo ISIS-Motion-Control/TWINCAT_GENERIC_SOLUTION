@@ -27,6 +27,7 @@ VAR
 	bSWLimitsOn : BOOL := FALSE; //False for off, true for on
 	stateDelay :TON;
 	iStopIndex : UINT;
+	iOverrideIndex : INT;
 END_VAR
 
 ]]></Declaration>
@@ -163,6 +164,14 @@ CASE eHmiControl OF
 
 END_CASE
 
+//Revert overrides when leaving local - need to make this more module for generic use, maybe a GVL listing what axes are part of pendant?
+IF fbLocalModeFTrig.Q THEN
+	FOR iOverrideIndex:=1 TO 21 DO
+		GVL.astAxes[iOverrideIndex].stConfig.fOverride:= 100;
+	END_FOR
+END_IF
+
+
 //Is this used?
 CASE eSWLimitControl OF
 	E_SWLimitControl.Default:
@@ -254,7 +263,7 @@ astAxes[iHmiAxisSelection].stControl.bExecute := TRUE;]]></ST>
       </Implementation>
     </Action>
     <LineIds Name="Pendant">
-      <LineId Id="1" Count="173" />
+      <LineId Id="1" Count="181" />
     </LineIds>
     <LineIds Name="Pendant.Jog">
       <LineId Id="1" Count="2" />
